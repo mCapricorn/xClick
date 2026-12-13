@@ -52,7 +52,7 @@ def fetch_source_config(config: dict) -> dict:
     url = f"https://api.github.com/repos/{repository}/contents/.template-source.json?ref={branch}"
     headers = {
         "Accept": "application/vnd.github.raw+json",
-        "User-Agent": "dev-collaboration-template-check",
+        "User-Agent": "aisoft-l3-check",
     }
     access_token = token()
     if access_token:
