@@ -42,12 +42,12 @@ class ReviewTests(unittest.TestCase):
 
     def test_pending_blocks_until_all_answers(self):
         self.call("init", "major-gui")
-        self.call("ask", "员工身份", "抽奖资格")
-        self.call("answer", "员工身份", "msg1", "名单匹配")
-        self.assertEqual(self.call("status")["pending"], ["抽奖资格"])
+        self.call("ask", "问题A", "问题B")
+        self.call("answer", "问题A", "msg1", "选项A")
+        self.assertEqual(self.call("status")["pending"], ["问题B"])
         self.call("show", "requirements", "v1", blocked=True)
         self.call("check", "prototype", blocked=True)
-        self.call("answer", "抽奖资格", "msg2", "可配置")
+        self.call("answer", "问题B", "msg2", "选项B")
         self.call("check", "develop", blocked=True)
 
     def test_gui_steps_cannot_be_skipped(self):
@@ -103,11 +103,11 @@ class ReviewTests(unittest.TestCase):
     def test_explicit_fix_and_unresolved_questions(self):
         self.call("init", "fix")
         self.call("check", "develop", blocked=True)
-        self.call("direct", "issue-42", "修复已复现的排序错误", "项目允许直接修复，预期按日期倒序")
+        self.call("direct", "issue-42", "修复已复现的错误", "项目允许直接修复，预期结果A")
         self.call("check", "develop")
-        self.call("ask", "日期时区")
+        self.call("ask", "补充问题")
         self.call("check", "develop", blocked=True)
-        self.call("answer", "日期时区", "msg3", "本地时区")
+        self.call("answer", "补充问题", "msg3", "补充答案")
         self.call("check", "develop", blocked=True)
 
     def test_non_gui_major_and_corrupt_history(self):
