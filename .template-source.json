@@ -2,7 +2,7 @@
   "schema": 1,
   "source_repository": "ahairsoft/aisoft-l3",
   "source_branch": "main",
-  "policy_revision": 7,
+  "policy_revision": 8,
   "rule_paths": [
     "AGENTS.md",
     "CONTRIBUTING.md",
@@ -22,7 +22,9 @@
     ".github/workflows/quality.yml",
     "tooling/branch_policy.py",
     "tests/test_branch_policy.py",
-    "tooling/check_template_updates.py"
+    "tooling/check_template_updates.py",
+    ".agents/skills/aisoft-l3-workpack/scripts/detect_project.py",
+    "tests/test_l3_intake.py"
   ],
   "check_command": "python tooling/check_template_updates.py"
 }

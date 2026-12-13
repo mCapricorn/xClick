@@ -1,6 +1,6 @@
 # AiSoft L3 交付流程
 
-首次接入可说「用 $aisoft-l3-workpack 核实这个项目的环境、检查命令和交付约定」。已接入后，直接提出需求、描述故障或指明继续哪个 Issue。由能读仓库规则、运行工具的 Agent 执行。创建 Issue 本身不会启动 Agent。
+在项目目录里告诉 Agent「使用 AiSoft L3 接管当前项目」。[向导](../../.agents/skills/aisoft-l3-workpack/SKILL.md) 会按现状接入、升级或沿用，也可以在同一句话里附上需求、故障或 Issue。接管后直接说任务即可。创建 Issue 本身不会启动 Agent。
 
 ### 项目只配置一次
 
