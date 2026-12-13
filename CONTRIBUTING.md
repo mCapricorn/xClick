@@ -91,3 +91,24 @@ PR 填写目标、影响、实际验证结果和回退方式。整项任务满�
 检查需要访问模板仓库。私有模板源使用当前 GitHub CLI 登录状态，或设置 `TEMPLATE_GITHUB_TOKEN`、`GH_TOKEN` 或 `GITHUB_TOKEN`。如果当前环境不能访问源仓库，检查会报告 `TEMPLATE_RULE_CHECK_UNAVAILABLE`。需要把检查作为门禁时使用 `python tooling/check_template_updates.py --strict`。
 
 延期验收时在原 Issue 记录阻塞判断、跟踪 Issue、责任人和补验里程碑。原验收条件仍未满足时使用 `Refs` 保留原任务；经明确决定调整范围时，记录决定人及后续任务。排障中途换人按 [交接与恢复](docs/HANDOFF.md) 留下可复现的下一步。
+
+## 分支设置
+
+所有接入本模板的 GitHub 仓库统一开启合并后自动删除源分支。首次接入和升级时从目标项目根目录运行 `python -B -m tooling.branch_policy --apply`，为当前 GitHub origin 启用合并后自动删除源分支并回读核实。已开启时只读。缺管理员权限、未配置 origin 或回读失败时，明确记录为待办，在下次具备条件时补做。只导出、离线准备和单纯咨询时跳过远端写入。
+
+从 GitHub 页面直接创建的仓库，在首次接入时完成设置。手动核验用 `python -B -m tooling.branch_policy`。该命令需要 GitHub CLI 已登录，读取项目来源和当前 origin，仅在加上 --apply 且开关关闭时请求修改。分支保护及仓库规则仍然适用。旧分支和本机工作树另按下节处理。
+
+## 本地收尾
+
+在任务的 PR 合入默认分支后，先将证据保存到工作树以外，更新交接记录，确认没有后续工作。回到该仓库的主检出，先同步默认分支并执行模板版本检查。已安装 Git、Python 3.9+ 和已登录的 GitHub CLI 后，使用实际 **PR 编号**。
+
+```sh
+python tooling/finish_task.py --pr 42
+python tooling/finish_task.py --pr 42 --apply
+```
+
+第一条仅预览。核对仓库、分支、提交与工作树后，在已获清理授权的范围内由 Agent 执行第二条。异步合并时，在上次交接写明 PR 和待收尾路径，下次同步由 Agent 复查。若 Agent 没有运行，本机不会自行启动清理。GitHub 已自动删除源分支时，工具仍可独立收尾本地任务。
+
+- 工具限定同仓库、已合入当前默认分支的 codex/、feat/、feature/、fix/ 或 copilot/ 任务。用合并提交核对主线，按 PR 原始头提交核实任务分支，可处理 squash 合并。远端只删除核实过的引用，提交变化时拒绝删除。
+- 工具仅移除 _tasks/项目/issue-编号/仓库名 或 .codex/worktrees/任务名/仓库名 下的对应工作树。存在远端保护、其他开放 PR、锁、未提交或忽略文件等情况时先保留。检查提示并妥善转移需保留的内容后重试。远端失败时停止本地清理。部分完成后可用同一编号再次预览及续做。
+- 仅通过 Git 移除指定的干净工作树，保留同级 output/ 与其他任务。产物按项目保留期限另行归档。主目录、未合并分支和脱离分支的工作树不纳入自动移除。
